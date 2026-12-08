@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoopChat — UNILOOP</title>
+  <meta name="description" content="Safe peer-to-peer campus messaging for buying, selling, and arranging pickup on UNILOOP.">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Top Announcement Notice -->
+  <div class="demo-banner">
+    <span>💡 <strong>UNILOOP Prototype:</strong> AI-powered student circular reuse platform for college campuses.</span>
+    <a href="marketplace.html">Explore Marketplace →</a>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="loop-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+            <path d="M21 3v5h-5"/>
+            <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+            <path d="M3 21v-5h5"/>
+          </svg>
+        </div>
+        <span class="brand-name">UNI<span>LOOP</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="marketplace.html" class="nav-link">Marketplace</a>
+        <a href="create-listing.html" class="nav-link">Sell an Item</a>
+        <a href="wanted.html" class="nav-link">Wanted Board</a>
+        <a href="exchange.html" class="nav-link">Exchange</a>
+        <a href="chat.html" class="nav-link active">LoopChat <span class="badge-count">1</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="profile.html" class="user-profile-btn">
+          <div class="avatar-sm">VD</div>
+          <span>Profile</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="marketplace.html" class="mobile-link">Marketplace</a>
+      <a href="create-listing.html" class="mobile-link">Sell an Item</a>
+      <a href="wanted.html" class="mobile-link">Wanted Board</a>
+      <a href="exchange.html" class="mobile-link">Exchange</a>
+      <a href="chat.html" class="mobile-link active">LoopChat</a>
+      <a href="profile.html" class="mobile-link">Profile</a>
+    </div>
+  </header>
+
+  <!-- Chat Main App Layout -->
+  <main class="chat-app-container">
+    <div class="chat-window-frame">
+      
+      <!-- Left Sidebar: Conversations List -->
+      <aside class="chat-sidebar" id="chatSidebar">
+        <div class="sidebar-header">
+          <h2>LoopChat</h2>
+          <span class="chat-badge">Campus Safe</span>
+        </div>
+
+        <div class="chat-list" id="chatList">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div class="sidebar-footer">
+          <small>🛡️ Never transfer money before inspecting items on campus.</small>
+        </div>
+      </aside>
+
+      <!-- Right Main: Active Chat Conversation -->
+      <section class="chat-active-panel">
+        
+        <!-- Chat Context Header with Product Bar -->
+        <div class="chat-header-bar">
+          <div class="active-seller-info">
+            <button class="back-to-list-btn" id="backToListBtn">←</button>
+            <img id="activeSellerAvatar" src="" alt="Seller" class="active-avatar">
+            <div>
+              <h3 id="activeSellerName">Rohit Verma</h3>
+              <span id="activeSellerCampus" class="active-campus">North Campus · Tech Wing</span>
+            </div>
+          </div>
+
+          <!-- Product being negotiated -->
+          <div class="chat-product-chip" id="chatProductChip">
+            <img id="chatProductImg" src="" alt="Product">
+            <div class="chip-text">
+              <span id="chatProductTitle">Casio FX-991CW Calculator</span>
+              <strong id="chatProductPrice">₹950</strong>
+            </div>
+            <a id="viewProductLink" href="product.html?id=prod-1" class="chip-view-btn">View</a>
+          </div>
+        </div>
+
+        <!-- Messages Bubble Stream -->
+        <div class="messages-stream" id="messagesStream">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Quick Reply Chips (Feature 5) -->
+        <div class="quick-replies-row">
+          <button class="quick-reply-btn" data-text="Hi, is this still available?">"Hi, is this still available?"</button>
+          <button class="quick-reply-btn" data-text="Can you negotiate on the price?">"Can you negotiate?"</button>
+          <button class="quick-reply-btn" data-text="Where on campus can we meet?">"Where can we meet?"</button>
+          <button class="quick-reply-btn" data-text="Can I inspect it tomorrow at the library?">"Meet at library tomorrow?"</button>
+        </div>
+
+        <!-- Campus Pickup Spot Quick Suggestion (Feature 8) -->
+        <div class="quick-replies-row spot-suggest-row">
+          <span style="font-size: 11px; color: #22D3EE; font-weight: 700; align-self: center;">📍 Safe Spot:</span>
+          <button type="button" class="quick-reply-btn spot-chip" data-text="Can we meet at the Central Library Entrance (Ground Floor) between 12-2 PM?">🏛️ Library Entrance</button>
+          <button type="button" class="quick-reply-btn spot-chip" data-text="How about meeting at the Student Activity Center (SAC) Coffee Hub?">☕ SAC Coffee Hub</button>
+          <button type="button" class="quick-reply-btn spot-chip" data-text="Let's meet at Main Campus Gate 1 near the security desk.">🛡️ Main Gate 1</button>
+          <button type="button" class="quick-reply-btn spot-chip" data-text="Can we do pickup at the Tech Block Science Foyer?">🔬 Tech Block</button>
+        </div>
+
+        <!-- Message Input Box -->
+        <form class="chat-input-bar" id="chatInputForm">
+          <input type="text" id="chatMessageInput" placeholder="Type your message to arrange safe pickup..." autocomplete="off" required>
+          <button type="submit" class="btn btn-primary" id="sendMessageBtn">
+            <span>Send</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </form>
+
+        <div class="chat-demo-disclaimer">
+          <small>⚡ <em>Local Interaction Demo:</em> Messages are handled in browser memory. A simulated response is generated for demonstration.</small>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/global.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

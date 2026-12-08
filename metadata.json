@@ -1,0 +1,8 @@
+{
+  "name": "UNILOOP - Campus Reuse & Student Marketplace",
+  "description": "AI-powered student marketplace and campus reuse platform for buying, selling, and looping college essentials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

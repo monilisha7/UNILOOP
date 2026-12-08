@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login — UNILOOP</title>
+  <meta name="description" content="Sign in to your UNILOOP student account. Buy, sell, exchange textbooks and gear on your college campus.">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Top Announcement Notice -->
+  <div class="demo-banner">
+    <span>💡 <strong>UNILOOP Prototype:</strong> AI-powered student circular reuse platform for college campuses.</span>
+    <a href="marketplace.html">Explore Marketplace →</a>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="loop-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+            <path d="M21 3v5h-5"/>
+            <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+            <path d="M3 21v-5h5"/>
+          </svg>
+        </div>
+        <span class="brand-name">UNI<span>LOOP</span></span>
+      </a>
+
+      <!-- Desktop Nav Search -->
+      <div class="nav-search-bar">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="navSearchInput" placeholder="Search textbooks, calculators, dorm gear..." autocomplete="off">
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="marketplace.html" class="nav-link">Marketplace</a>
+        <a href="create-listing.html" class="nav-link">Sell an Item</a>
+        <a href="wanted.html" class="nav-link">Wanted Board</a>
+        <a href="exchange.html" class="nav-link">Exchange</a>
+        <a href="chat.html" class="nav-link">LoopChat</a>
+      </nav>
+
+      <!-- Nav Actions (Dynamically managed by js/auth.js) -->
+      <div class="nav-actions">
+        <a href="login.html" class="nav-login-btn">Log In</a>
+        <a href="signup.html" class="nav-signup-btn">Sign Up</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div style="margin-bottom: 12px;">
+        <input type="text" id="mobileSearchInput" placeholder="Search campus gear..." style="width: 100%; padding: 10px 14px; background: rgba(255,255,255,0.08); border: 1px solid var(--color-border-dark); border-radius: var(--radius-md); color: #fff;">
+      </div>
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="marketplace.html" class="mobile-link">Marketplace</a>
+      <a href="create-listing.html" class="mobile-link">Sell an Item</a>
+      <a href="wanted.html" class="mobile-link">Wanted Board</a>
+      <a href="exchange.html" class="mobile-link">Exchange</a>
+      <a href="chat.html" class="mobile-link">LoopChat</a>
+      <div class="drawer-auth-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);">
+        <a href="login.html" class="nav-login-btn" style="text-align: center; padding: 10px;">Log In</a>
+        <a href="signup.html" class="nav-signup-btn" style="text-align: center; padding: 10px;">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Auth Main Layout -->
+  <main class="auth-wrapper">
+    <div class="auth-bg-orbs">
+      <div class="auth-orb auth-orb-1"></div>
+      <div class="auth-orb auth-orb-2"></div>
+      <div class="auth-orb auth-orb-3"></div>
+    </div>
+
+    <div class="auth-container">
+      
+      <!-- Left Showcase Panel -->
+      <div class="auth-showcase-panel">
+        <div>
+          <div class="showcase-header">
+            <span class="showcase-tag">🔐 Student Access</span>
+            <h1 class="showcase-title">Welcome back to <span>your campus loop.</span></h1>
+            <p class="showcase-desc">
+              Log in to check your active listings, view wishlist alerts, manage LoopChat conversations, and safely pick up course essentials.
+            </p>
+          </div>
+
+          <ul class="showcase-perks">
+            <li class="showcase-perk-item">
+              <div class="perk-icon-wrap">💬</div>
+              <div class="perk-content">
+                <h4>Real-Time LoopChat</h4>
+                <p>Chat directly with peers to finalize pricing and designate campus pickup checkpoints.</p>
+              </div>
+            </li>
+
+            <li class="showcase-perk-item">
+              <div class="perk-icon-wrap">🔄</div>
+              <div class="perk-content">
+                <h4>Manage Swaps & Wishlist</h4>
+                <p>Track offers on the Wanted Board, submit exchange propositions, and update item status.</p>
+              </div>
+            </li>
+
+            <li class="showcase-perk-item">
+              <div class="perk-icon-wrap">🏆</div>
+              <div class="perk-content">
+                <h4>Reputation & Verification</h4>
+                <p>Maintain your 98% student trust score and college-verified credential ring.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="showcase-footer">
+          <div class="student-proof-card">
+            <div style="font-size: 20px;">🛡️</div>
+            <div class="proof-text">
+              College email credentials protect you from outside spammers and fraudulent off-campus buyers.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login Card -->
+      <div class="auth-card">
+        <div class="auth-header">
+          <span class="auth-badge-pill">Student Portal Login</span>
+          <h2 class="auth-title">Log in to UNILOOP</h2>
+          <p class="auth-subtitle">
+            New to UNILOOP? <a href="signup.html">Register here</a>
+          </p>
+        </div>
+
+        <!-- Demonstration Helper Card -->
+        <div class="demo-quick-fill-box">
+          <div class="demo-quick-title">
+            <span>⚡ Evaluator Demo Credentials</span>
+            <span style="font-size: 10px; color: var(--color-lime);">1-Click Populate</span>
+          </div>
+          <div class="demo-quick-actions">
+            <button type="button" id="fillDemoEmailBtn" class="demo-pill-btn" title="Fill Vaibhav's College Email">
+              <span>Default Email</span>
+            </button>
+            <button type="button" id="fillDemoRegBtn" class="demo-pill-btn" title="Fill University Registration ID">
+              <span>By Reg ID</span>
+            </button>
+            <button type="button" id="instantLoginBtn" class="demo-pill-btn" style="background: rgba(163,230,53,0.15); border-color: rgba(163,230,53,0.4); color: var(--color-lime);">
+              <span>⚡ One-Click Login</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form" novalidate>
+          
+          <!-- Field 1: Email or Reg ID -->
+          <div class="form-group">
+            <label for="identifier" class="form-label">
+              <span>College Email or Student Reg ID <span style="color: var(--color-coral);">*</span></span>
+            </label>
+            <div class="input-icon-wrap">
+              <span class="input-field-icon">🎓</span>
+              <input
+                type="text"
+                id="identifier"
+                name="identifier"
+                class="auth-input"
+                placeholder="you@college.edu or REG-2023-BCA-0458"
+                required
+                autocomplete="username"
+              >
+            </div>
+            <div class="field-error-msg" id="error-identifier">Please enter your college email or student registration ID.</div>
+          </div>
+
+          <!-- Field 2: Password -->
+          <div class="form-group">
+            <label for="password" class="form-label">
+              <span>Password <span style="color: var(--color-coral);">*</span></span>
+            </label>
+            <div class="input-icon-wrap">
+              <span class="input-field-icon">🔒</span>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="auth-input"
+                placeholder="Enter your password"
+                required
+                autocomplete="current-password"
+                style="padding-right: 36px;"
+              >
+              <button type="button" class="pwd-toggle-btn" id="toggleLoginPwdBtn" aria-label="Toggle password visibility">
+                👁️
+              </button>
+            </div>
+            <div class="field-error-msg" id="error-password">Please enter your password.</div>
+          </div>
+
+          <!-- Options Row: Remember Me & Forgot Password -->
+          <div class="form-options-row">
+            <label class="custom-checkbox-wrap">
+              <input type="checkbox" id="rememberMe">
+              <span>Remember me on this browser</span>
+            </label>
+            <a href="javascript:void(0)" class="forgot-pwd-link" id="openForgotModalBtn">
+              Forgot password?
+            </a>
+          </div>
+
+          <!-- General Alert Message Box -->
+          <div class="field-error-msg" id="loginAlertBox" style="font-size: 12px; padding: 8px 12px; background: rgba(251,113,133,0.15); border-radius: 6px; border: 1px solid rgba(251,113,133,0.3);"></div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="auth-submit-btn" id="submitLoginBtn">
+            <span class="btn-spinner" id="loginSpinner"></span>
+            <span id="loginBtnText">Sign In to UNILOOP →</span>
+          </button>
+        </form>
+
+        <!-- Bottom Sign-Up Redirect -->
+        <div class="auth-switch-footer">
+          Don’t have an account yet? <a href="signup.html">Register as Student</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Forgot Password Accessible Modal -->
+  <div class="auth-modal-backdrop" id="forgotPwdModal">
+    <div class="auth-modal-card">
+      <button class="auth-modal-close" id="closeForgotModalBtn">&times;</button>
+      <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(34,211,238,0.15); border: 1px solid rgba(34,211,238,0.35); color: var(--color-cyan); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 14px;">
+        🔑
+      </div>
+      <h3 style="font-size: 19px; font-weight: 800; color: #fff; margin-bottom: 6px;">Reset Student Password</h3>
+      <p style="font-size: 13px; color: var(--color-text-muted); line-height: 1.5; margin-bottom: 18px;">
+        Enter your registered college email address. A password reset token and recovery link will be dispatched to your student inbox.
+      </p>
+
+      <form id="forgotForm">
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label for="resetEmail" class="form-label">College Email Address</label>
+          <div class="input-icon-wrap">
+            <span class="input-field-icon">✉️</span>
+            <input
+              type="email"
+              id="resetEmail"
+              class="auth-input"
+              placeholder="you@college.edu"
+              required
+              value="vaibhav.bca24@campus.edu"
+            >
+          </div>
+        </div>
+
+        <div style="background: rgba(37,99,235,0.1); border: 1px solid rgba(37,99,235,0.25); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 11px; color: #93C5FD; line-height: 1.45; margin-bottom: 18px;">
+          <strong>💡 Demonstration Notice:</strong> In production with the backend API connected, a secure one-time password (OTP) or magic reset link is transmitted via SMTP to your university server.
+        </div>
+
+        <button type="submit" class="auth-submit-btn" id="sendResetBtn">
+          Send Recovery Instructions →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="section-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <span class="loop-icon">↻</span>
+            <span class="brand-name">UNI<span>LOOP</span></span>
+          </a>
+          <p class="footer-tagline">AI-powered student marketplace and circular reuse platform for college campuses.</p>
+          <div class="footer-slogan">"Your campus. Your people. Your loop."</div>
+        </div>
+        <div class="footer-col">
+          <h4>Marketplace</h4>
+          <a href="marketplace.html">Textbooks & Notes</a>
+          <a href="marketplace.html">Scientific Calculators</a>
+          <a href="marketplace.html">Electronics & Gadgets</a>
+          <a href="marketplace.html">Hostel Essentials</a>
+        </div>
+        <div class="footer-col">
+          <h4>Campus Loops</h4>
+          <a href="wanted.html">Wanted Board</a>
+          <a href="exchange.html">Loop Exchange</a>
+          <a href="create-listing.html">Sell an Item</a>
+          <a href="chat.html">LoopChat</a>
+        </div>
+        <div class="footer-col">
+          <h4>Student Account</h4>
+          <a href="login.html">Student Login</a>
+          <a href="signup.html">Register Account</a>
+          <a href="profile.html">Student Profile</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 UNILOOP. Built for campus circular economy. Zero commission peer reuse.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/global.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const loginForm = document.getElementById('loginForm');
+      const identInput = document.getElementById('identifier');
+      const pwdInput = document.getElementById('password');
+      const togglePwdBtn = document.getElementById('toggleLoginPwdBtn');
+      const alertBox = document.getElementById('loginAlertBox');
+
+      // Password visibility toggle
+      togglePwdBtn.addEventListener('click', () => {
+        const isPwd = pwdInput.type === 'password';
+        pwdInput.type = isPwd ? 'text' : 'password';
+        togglePwdBtn.textContent = isPwd ? '🙈' : '👁️';
+      });
+
+      // Quick fill: Default Email
+      document.getElementById('fillDemoEmailBtn').addEventListener('click', () => {
+        identInput.value = 'vaibhav.bca24@campus.edu';
+        pwdInput.value = 'Uniloop@2025';
+        alertBox.classList.remove('visible');
+        window.UniloopAuth.showToast('Filled Vaibhav Dutta email & credentials');
+      });
+
+      // Quick fill: Reg ID
+      document.getElementById('fillDemoRegBtn').addEventListener('click', () => {
+        identInput.value = 'REG-2023-BCA-0458';
+        pwdInput.value = 'Uniloop@2025';
+        alertBox.classList.remove('visible');
+        window.UniloopAuth.showToast('Filled Student Registration ID');
+      });
+
+      // Instant One-Click Login
+      document.getElementById('instantLoginBtn').addEventListener('click', async () => {
+        identInput.value = 'vaibhav.bca24@campus.edu';
+        pwdInput.value = 'Uniloop@2025';
+        loginForm.dispatchEvent(new Event('submit'));
+      });
+
+      // Form submit handler
+      loginForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        alertBox.classList.remove('visible');
+        document.querySelectorAll('.field-error-msg').forEach(el => el.classList.remove('visible'));
+        document.querySelectorAll('.auth-input').forEach(el => el.classList.remove('error'));
+
+        const identifier = identInput.value.trim();
+        const password = pwdInput.value;
+        const remember = document.getElementById('rememberMe').checked;
+
+        let hasError = false;
+        if (!identifier) {
+          identInput.classList.add('error');
+          document.getElementById('error-identifier').classList.add('visible');
+          hasError = true;
+        }
+
+        if (!password) {
+          pwdInput.classList.add('error');
+          document.getElementById('error-password').classList.add('visible');
+          hasError = true;
+        }
+
+        if (hasError) return;
+
+        const btn = document.getElementById('submitLoginBtn');
+        const spinner = document.getElementById('loginSpinner');
+        const btnText = document.getElementById('loginBtnText');
+
+        btn.disabled = true;
+        spinner.classList.add('visible');
+        btnText.textContent = 'Verifying Credentials...';
+
+        try {
+          const res = await window.UniloopAuth.login(identifier, password, remember);
+          if (res.success) {
+            window.UniloopAuth.showToast(`Welcome back, ${res.user.name.split(' ')[0]}! Logged in successfully 🎉`);
+            setTimeout(() => {
+              window.location.href = 'profile.html';
+            }, 800);
+          } else {
+            alertBox.textContent = res.message || 'Invalid student credentials.';
+            alertBox.classList.add('visible');
+            btn.disabled = false;
+            spinner.classList.remove('visible');
+            btnText.textContent = 'Sign In to UNILOOP →';
+          }
+        } catch (err) {
+          console.error(err);
+          btn.disabled = false;
+          spinner.classList.remove('visible');
+          btnText.textContent = 'Sign In to UNILOOP →';
+        }
+      });
+
+      // Forgot Password Modal
+      const forgotModal = document.getElementById('forgotPwdModal');
+      document.getElementById('openForgotModalBtn').addEventListener('click', () => forgotModal.classList.add('open'));
+      document.getElementById('closeForgotModalBtn').addEventListener('click', () => forgotModal.classList.remove('open'));
+
+      document.getElementById('forgotForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('resetEmail').value.trim();
+        const res = await window.UniloopAPI.apiForgotPassword(email);
+        forgotModal.classList.remove('open');
+        window.UniloopAuth.showToast(res.message);
+      });
+    });
+  </script>
+</body>
+</html>

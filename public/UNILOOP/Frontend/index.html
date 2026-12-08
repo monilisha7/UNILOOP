@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNILOOP — Your Campus. Your People. Your Loop.</title>
+  <meta name="description" content="AI-powered campus circular reuse platform and student marketplace. Don't buy new. Loop it.">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Announcement Notice -->
+  <div class="demo-banner">
+    <span>💡 <strong>UNILOOP Prototype:</strong> AI-powered student circular reuse platform for college campuses.</span>
+    <a href="marketplace.html">Explore Marketplace →</a>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="loop-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+            <path d="M21 3v5h-5"/>
+            <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+            <path d="M3 21v-5h5"/>
+          </svg>
+        </div>
+        <span class="brand-name">UNI<span>LOOP</span></span>
+      </a>
+
+      <!-- Desktop Nav Search -->
+      <div class="nav-search-bar">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="navSearchInput" placeholder="Search textbooks, calculators, dorm gear..." autocomplete="off">
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="marketplace.html" class="nav-link">Marketplace</a>
+        <a href="create-listing.html" class="nav-link">Sell an Item</a>
+        <a href="wanted.html" class="nav-link">Wanted Board</a>
+        <a href="exchange.html" class="nav-link">Exchange</a>
+        <a href="chat.html" class="nav-link">LoopChat <span class="badge-count">1</span></a>
+      </nav>
+
+      <!-- Nav Actions (Dynamically managed by js/auth.js) -->
+      <div class="nav-actions">
+        <a href="profile.html" class="user-profile-btn">
+          <div class="avatar-sm">VD</div>
+          <span>Profile</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div style="margin-bottom: 12px;">
+        <input type="text" id="mobileSearchInput" placeholder="Search campus gear..." style="width: 100%; padding: 10px 14px; background: rgba(255,255,255,0.08); border: 1px solid var(--color-border-dark); border-radius: var(--radius-md); color: #fff;">
+      </div>
+      <a href="index.html" class="mobile-link active">Home</a>
+      <a href="marketplace.html" class="mobile-link">Marketplace</a>
+      <a href="create-listing.html" class="mobile-link">Sell an Item</a>
+      <a href="wanted.html" class="mobile-link">Wanted Board</a>
+      <a href="exchange.html" class="mobile-link">Loop Exchange</a>
+      <a href="chat.html" class="mobile-link">LoopChat (1)</a>
+      <a href="profile.html" class="mobile-link">Student Profile</a>
+    </div>
+  </header>
+
+  <!-- Hero Section with Premium Google AI Studio Layered Glows & Floating Product Cards -->
+  <section class="hero-section">
+    <!-- Ambient radial glows matching Google AI Studio preview -->
+    <div class="hero-radial-glow-main"></div>
+    <div class="hero-radial-glow-cyan"></div>
+    <div class="floating-orb orb-purple"></div>
+
+    <div class="hero-container">
+      
+      <!-- Left: Headline, Badge, Description & CTA -->
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="pulse-dot"></span>
+          <span>CAMPUS CIRCULAR REUSE PLATFORM</span>
+        </div>
+
+        <h1 class="hero-headline">
+          <span>Your campus.</span><br>
+          <span>Your people.</span><br>
+          <span class="gradient-loop-text">Your loop.</span>
+        </h1>
+
+        <p class="hero-subtext">
+          Buy smarter. Sell what you don't need. Keep useful textbooks, scientific calculators, and dorm gear moving from one student batch to the next.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="marketplace.html" class="btn-hero-primary">
+            <span>Explore Marketplace</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="create-listing.html" class="btn-hero-secondary">
+            <span>Sell an Item</span>
+          </a>
+        </div>
+
+        <!-- Student Proof Points (6 Categories · 100% Verified · ₹0 Fees) -->
+        <div class="hero-proof-row">
+          <div class="proof-item">
+            <span class="proof-number">6</span>
+            <span class="proof-label">Campus Categories</span>
+          </div>
+          <div class="proof-divider">·</div>
+          <div class="proof-item">
+            <span class="proof-number proof-lime">100%</span>
+            <span class="proof-label">Student Verified</span>
+          </div>
+          <div class="proof-divider">·</div>
+          <div class="proof-item">
+            <span class="proof-number proof-cyan">₹0</span>
+            <span class="proof-label">Listing Fees</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Restored Google AI Studio Overlapping Floating Product Cards Composition -->
+      <div class="hero-visual-stage" id="heroVisualStage">
+
+        <!-- Card 1 (Top Right): Casio Calculator (Stationery & Academic) -->
+        <div class="floating-card hero-card-calc animate-float-slow" onclick="window.location.href='product.html?id=prod-1'">
+          <div class="card-header-row">
+            <span class="card-cat-label">Stationery & Academic</span>
+            <span class="card-badge-pill badge-lime">Like New</span>
+          </div>
+          <div class="card-img-container">
+            <img src="https://images.unsplash.com/photo-1594980596870-8aa52a78d8cd?auto=format&fit=crop&w=600&q=80" alt="Casio FX-991CW Calculator">
+            <span class="card-img-overlay-badge">Used 1 Sem</span>
+          </div>
+          <h4 class="card-item-title">Casio FX-991CW ClassWiz</h4>
+          <div class="card-price-row">
+            <span class="card-price-current">₹950</span>
+            <span class="card-price-orig">₹1,695</span>
+            <span class="card-discount-tag">44% off</span>
+          </div>
+        </div>
+
+        <!-- Card 2 (Bottom Left): Prescribed DBMS Textbook (Books) -->
+        <div class="floating-card hero-card-book animate-float-reverse" onclick="window.location.href='product.html?id=prod-2'">
+          <div class="card-header-row">
+            <span class="card-cat-label">Books</span>
+            <span class="card-badge-pill badge-blue">Good</span>
+          </div>
+          <div class="card-img-container">
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80" alt="DBMS Textbook">
+          </div>
+          <h4 class="card-item-title">DBMS Concepts (7th Ed)</h4>
+          <div class="card-price-row">
+            <span class="card-price-current">₹420</span>
+            <span class="card-price-orig">₹1,150</span>
+          </div>
+        </div>
+
+        <!-- Floating Notification Pill (Centered between the two overlapping cards) -->
+        <div class="floating-pill-ai animate-float-pill">
+          <span class="pill-sparkle">✨</span>
+          <span>AI Price Check: Fair Value Benchmarked</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Problem & Solution Brand Punchline Section -->
+  <section class="section" style="padding: 24px 0 48px;">
+    <div class="section-container">
+      <div class="brand-solution-box">
+        <span class="solution-eyebrow">THE PROBLEM & THE SOLUTION</span>
+        <h2 class="solution-heading">
+          That calculator collecting dust? 👀<br>
+          <span class="solution-highlight">Someone on campus probably needs it right now.</span>
+        </h2>
+        <p class="solution-desc">
+          Every semester, students spend thousands buying scientific calculators, DBMS manuals, drawing instruments, and hostel essentials. Months later, they lie forgotten in dorm drawers. UNILOOP connects juniors and seniors for fast, safe, sustainable peer exchanges.
+        </p>
+        <div class="solution-footer-tag">
+          Less spending · More reusing · Better campus vibes ♻️
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Campus Drops Showcase (Trending on Campus) -->
+  <section class="section" style="padding-top: 10px;">
+    <div class="section-container">
+      <div class="section-header" style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <span class="section-eyebrow">FRESH CAMPUS DROPS</span>
+          <h2 class="section-title">Trending on Campus</h2>
+          <p class="section-desc">Hand-picked student listings circulating this term.</p>
+        </div>
+        <a href="marketplace.html" class="btn btn-secondary btn-sm" style="color: var(--color-lime);">
+          <span>See All Marketplace Items →</span>
+        </a>
+      </div>
+
+      <!-- Rendered dynamically by home.js -->
+      <div class="preview-grid" id="featuredPreviewGrid"></div>
+    </div>
+  </section>
+
+  <!-- Campus Categories Section -->
+  <section class="section" style="background: rgba(255, 255, 255, 0.01); border-top: 1px solid var(--color-border-dark);">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-eyebrow">CURATED FOR CAMPUS</span>
+        <h2 class="section-title">Browse by Category</h2>
+        <p class="section-desc">Everything required for lectures, practical labs, assignments, and hostel living.</p>
+      </div>
+
+      <div class="category-grid">
+        <a href="marketplace.html?category=Books" class="category-card reveal-item">
+          <div class="cat-icon-wrap cat-color-blue">📚</div>
+          <h3 class="cat-title">Books</h3>
+          <p class="cat-desc">Prescribed textbooks, reference manuals, syllabus notes & guides</p>
+          <div class="cat-explore-link">Explore items →</div>
+        </a>
+
+        <!-- Calculators under Stationery & Academic -->
+        <a href="marketplace.html?category=Stationery%20%26%20Academic" class="category-card highlight reveal-item">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+            <div class="cat-icon-wrap cat-color-lime">📐</div>
+            <span class="cat-highlight-tag">Includes Calculators</span>
+          </div>
+          <h3 class="cat-title">Stationery & Academic</h3>
+          <p class="cat-desc">Scientific calculators, mini drafters, geometry sets & lab notebooks</p>
+          <div class="cat-explore-link">Explore items →</div>
+        </a>
+
+        <a href="marketplace.html?category=Electronics" class="category-card reveal-item">
+          <div class="cat-icon-wrap cat-color-purple">🎧</div>
+          <h3 class="cat-title">Electronics</h3>
+          <p class="cat-desc">Noise-canceling headphones, laptop stands, USB hubs & chargers</p>
+          <div class="cat-explore-link">Explore items →</div>
+        </a>
+
+        <a href="marketplace.html?category=Hostel%20Essentials" class="category-card reveal-item">
+          <div class="cat-icon-wrap cat-color-cyan">🫖</div>
+          <h3 class="cat-title">Hostel Essentials</h3>
+          <p class="cat-desc">Study lamps, electric kettles, hangers, fans & room storage</p>
+          <div class="cat-explore-link">Explore items →</div>
+        </a>
+
+        <a href="marketplace.html?category=Uniform" class="category-card reveal-item">
+          <div class="cat-icon-wrap cat-color-pink">🥼</div>
+          <h3 class="cat-title">Uniform</h3>
+          <p class="cat-desc">College lab aprons, cotton lab coats, department ties & blazers</p>
+          <div class="cat-explore-link">Explore items →</div>
+        </a>
+
+        <a href="marketplace.html?category=Other" class="category-card reveal-item">
+          <div class="cat-icon-wrap cat-color-amber">📦</div>
+          <h3 class="cat-title">Other</h3>
+          <p class="cat-desc">Campus bicycles, gym weights, musical instruments & accessories</p>
+          <div class="cat-explore-link">Explore items →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Circular 4-Step Journey Section: Buy -> Use -> Sell -> Loop -->
+  <section class="section">
+    <div class="section-container">
+      <div class="section-header text-center" style="max-width: 650px; margin: 0 auto 50px;">
+        <span class="section-eyebrow">THE CIRCULAR JOURNEY</span>
+        <h2 class="section-title">Buy it. Use it. Sell it. Loop it.</h2>
+        <p class="section-desc">A frictionless semester-to-semester reuse cycle designed specifically for collegiate life.</p>
+      </div>
+
+      <div class="flow-steps-grid">
+        <div class="flow-step reveal-item">
+          <div class="step-badge">STEP 01</div>
+          <div class="step-icon-box">🔍</div>
+          <h3>1. Find on Campus</h3>
+          <p>Search by title, syllabus code, or category. Discover items listed by seniors on your exact campus.</p>
+        </div>
+
+        <div class="flow-step reveal-item">
+          <div class="step-badge">STEP 02</div>
+          <div class="step-icon-box">💬</div>
+          <h3>2. Chat & Safe Pickup</h3>
+          <p>Message the student on LoopChat and agree to meet at verified public spots like the Central Library foyer.</p>
+        </div>
+
+        <div class="flow-step reveal-item">
+          <div class="step-badge">STEP 03</div>
+          <div class="step-icon-box">🎓</div>
+          <h3>3. Use for Your Term</h3>
+          <p>Ace your lab practicals, math exams, or semester coursework without paying full retail markups.</p>
+        </div>
+
+        <div class="flow-step reveal-item">
+          <div class="step-badge step-badge-lime">STEP 04</div>
+          <div class="step-icon-box">♻️</div>
+          <h3>4. Loop It Forward</h3>
+          <p>Once your exams finish, re-list the item on UNILOOP in 30 seconds. Recover your funds and assist incoming freshers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Price Check Feature Spotlight (Matching Google AI Studio Layout) -->
+  <section class="section" style="padding-top: 0;">
+    <div class="section-container">
+      <div class="ai-spotlight-box reveal-item">
+        <div class="ai-box-content">
+          <div class="ai-spotlight-badge">
+            <span>✨</span>
+            <span>TRANSPARENT CLIENT SIMULATOR</span>
+          </div>
+          <h2>AI Price Check: Transparent & Honest</h2>
+          <p>
+            Pricing textbooks or calculators shouldn’t be guesswork. Our interactive benchmark considers syllabus demand, physical condition, duration used, and original retail price to recommend a fair campus resale band.
+          </p>
+          <ul class="ai-feature-checklist">
+            <li>✔ Fair, discounted prices for juniors; quick liquidity for graduating seniors.</li>
+            <li>✔ Transparent deterministic logic ready for integration with backend machine learning models.</li>
+            <li>✔ Zero hidden buyer or seller commissions on student peer exchanges.</li>
+          </ul>
+          <a href="create-listing.html" class="btn btn-lime">
+            <span>Try AI Price Simulator</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- AI Benchmark Sample Card -->
+        <div class="ai-benchmark-card">
+          <div class="benchmark-card-header">
+            <span>Sample Benchmark: Calculator</span>
+            <span class="card-badge-pill badge-lime">Stationery & Academic</span>
+          </div>
+          <div class="benchmark-data-rows">
+            <div class="benchmark-row">
+              <span>Original Retail:</span>
+              <strong>₹1,695</strong>
+            </div>
+            <div class="benchmark-row">
+              <span>Condition Assessment:</span>
+              <strong style="color: var(--color-lime);">Like New (1 Term)</strong>
+            </div>
+            <div class="benchmark-row">
+              <span>Campus Exam Demand:</span>
+              <strong style="color: var(--color-cyan);">High (Math Core)</strong>
+            </div>
+          </div>
+          <div class="benchmark-result-pill">
+            <span class="result-label">Suggested Resale Band</span>
+            <div class="result-price-band">₹850 – ₹1,000</div>
+            <span class="result-discount-note">42% to 50% discount vs new</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Campus Safety Banner (Matching Google AI Studio) -->
+  <section class="section" style="padding: 10px 0 50px;">
+    <div class="section-container">
+      <div class="safety-banner-box">
+        <div class="safety-info">
+          <div class="safety-icon-wrap">🛡️</div>
+          <div>
+            <h4>Campus-First Safety & Zero Hidden Fees</h4>
+            <p>All meetups happen at recognized campus spots (Library foyer, SAC, Cafeteria steps). Students inspect items in person before paying.</p>
+          </div>
+        </div>
+        <a href="marketplace.html" class="btn btn-secondary btn-sm" style="white-space: nowrap;">
+          <span>Start Looping</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loop Impact & Sustainability Statistics (Feature 11) -->
+  <section class="section loop-impact-section" id="loopImpactSection" style="background: linear-gradient(180deg, #070D20 0%, #0B1633 100%); border-top: 1px solid var(--color-border-dark); border-bottom: 1px solid var(--color-border-dark); padding: 70px 0;">
+    <div class="section-container">
+      <div class="section-header text-center" style="max-width: 700px; margin: 0 auto 40px;">
+        <span class="section-eyebrow" style="color: var(--color-lime);">CIRCULAR CAMPUS IMPACT</span>
+        <h2 class="section-title">Every Loop Keeps Value on Campus</h2>
+        <p class="section-desc">When students pass items down instead of discarding them or buying new at retail, everyone wins.</p>
+      </div>
+
+      <!-- Impact Metrics Row -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 40px;">
+        <div class="impact-stat-card" style="background: rgba(15, 30, 66, 0.7); border: 1px solid rgba(163, 230, 53, 0.3); border-radius: 16px; padding: 24px; text-align: center;">
+          <span style="font-size: 32px; display: block; margin-bottom: 8px;">🔄</span>
+          <div style="font-family: var(--font-display); font-size: 36px; font-weight: 800; color: var(--color-lime);">1,420+</div>
+          <span style="font-size: 13px; color: #CBD5E1; font-weight: 600;">Items Looped Forward</span>
+          <small style="display: block; font-size: 11px; color: var(--color-text-muted); margin-top: 4px;">Textbooks, calculators & gear kept in active use</small>
+        </div>
+
+        <div class="impact-stat-card" style="background: rgba(15, 30, 66, 0.7); border: 1px solid rgba(34, 211, 238, 0.3); border-radius: 16px; padding: 24px; text-align: center;">
+          <span style="font-size: 32px; display: block; margin-bottom: 8px;">💰</span>
+          <div style="font-family: var(--font-display); font-size: 36px; font-weight: 800; color: var(--color-cyan);">₹8,45,000+</div>
+          <span style="font-size: 13px; color: #CBD5E1; font-weight: 600;">Student Money Saved</span>
+          <small style="display: block; font-size: 11px; color: var(--color-text-muted); margin-top: 4px;">Compared against new MRP bookstore purchases</small>
+        </div>
+
+        <div class="impact-stat-card" style="background: rgba(15, 30, 66, 0.7); border: 1px solid rgba(124, 58, 237, 0.3); border-radius: 16px; padding: 24px; text-align: center;">
+          <span style="font-size: 32px; display: block; margin-bottom: 8px;">🌱</span>
+          <div style="font-family: var(--font-display); font-size: 36px; font-weight: 800; color: #C4B5FD;">2.4 Tons</div>
+          <span style="font-size: 13px; color: #CBD5E1; font-weight: 600;">CO₂ & E-Waste Avoided</span>
+          <small style="display: block; font-size: 11px; color: var(--color-text-muted); margin-top: 4px;">Manufacturing & logistics footprint saved</small>
+        </div>
+
+        <div class="impact-stat-card" style="background: rgba(15, 30, 66, 0.7); border: 1px solid rgba(251, 113, 133, 0.3); border-radius: 16px; padding: 24px; text-align: center;">
+          <span style="font-size: 32px; display: block; margin-bottom: 8px;">🎓</span>
+          <div style="font-family: var(--font-display); font-size: 36px; font-weight: 800; color: var(--color-coral);">380+</div>
+          <span style="font-size: 13px; color: #CBD5E1; font-weight: 600;">Active Peer Traders</span>
+          <small style="display: block; font-size: 11px; color: var(--color-text-muted); margin-top: 4px;">Verified campus students across batches</small>
+        </div>
+      </div>
+
+      <!-- Interactive Campus Circular Savings Calculator -->
+      <div class="impact-calc-box" style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(163, 230, 53, 0.08)); border: 1px solid rgba(34, 211, 238, 0.3); border-radius: 20px; padding: 32px; max-width: 860px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 24px;">
+          <h3 style="font-family: var(--font-display); font-size: 22px; font-weight: 700; margin-bottom: 6px;">Calculate Your Semester Reuse Impact</h3>
+          <p style="font-size: 13px; color: var(--color-text-muted);">See how much cash and waste you save by looping instead of buying brand new.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center;" class="impact-calc-grid">
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 700; color: #CBD5E1; margin-bottom: 8px;">Select Item You Need This Term:</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;" id="impactCategorySelector">
+              <button type="button" class="impact-choice-btn active" data-type="calculator" data-saving="745" data-carbon="1.8">⚡ Calculator</button>
+              <button type="button" class="impact-choice-btn" data-type="book" data-saving="730" data-carbon="3.2">📚 Core Textbook</button>
+              <button type="button" class="impact-choice-btn" data-type="drafter" data-saving="520" data-carbon="2.5">📐 Mini Drafter</button>
+              <button type="button" class="impact-choice-btn" data-type="electronics" data-saving="2140" data-carbon="6.8">🎧 Tech & Audio</button>
+            </div>
+          </div>
+
+          <div style="background: rgba(11, 22, 51, 0.9); border: 1px solid var(--color-border-dark); border-radius: 14px; padding: 20px; text-align: center;">
+            <span style="font-size: 11px; color: var(--color-text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Estimated Semester Advantage</span>
+            <div style="display: flex; justify-content: space-around; margin: 16px 0;">
+              <div>
+                <span style="font-size: 11px; color: #94A3B8; display: block;">Pocket Money Saved:</span>
+                <strong id="impactSavingsVal" style="font-size: 24px; color: var(--color-lime); font-family: var(--font-display);">₹745</strong>
+              </div>
+              <div style="width: 1px; background: rgba(255,255,255,0.1);"></div>
+              <div>
+                <span style="font-size: 11px; color: #94A3B8; display: block;">CO₂ Avoided:</span>
+                <strong id="impactCarbonVal" style="font-size: 24px; color: var(--color-cyan); font-family: var(--font-display);">1.8 kg</strong>
+              </div>
+            </div>
+            <a href="marketplace.html" class="btn btn-secondary btn-sm btn-block">Find This on Marketplace →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col brand-col">
+        <a href="index.html" class="brand-logo">
+          <div class="loop-icon-wrap">↺</div>
+          <span class="brand-name">UNI<span>LOOP</span></span>
+        </a>
+        <p class="footer-tagline">Your campus. Your people. Your loop.</p>
+        <p class="footer-copy-text">A modern student marketplace and circular reuse platform built for college campuses.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Marketplace</h4>
+        <ul>
+          <li><a href="marketplace.html">Browse All Listings</a></li>
+          <li><a href="marketplace.html?category=Books">Textbooks & Notes</a></li>
+          <li><a href="marketplace.html?category=Stationery%20%26%20Academic">Calculators & Drafters</a></li>
+          <li><a href="marketplace.html?category=Electronics">Hostel Electronics</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Loop Features</h4>
+        <ul>
+          <li><a href="wanted.html">Wanted Board</a></li>
+          <li><a href="exchange.html">Item Swaps & Exchange</a></li>
+          <li><a href="create-listing.html">AI Price Check</a></li>
+          <li><a href="chat.html">LoopChat</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Campus Safety</h4>
+        <ul>
+          <li>Meet in public campus areas (Library / Cafeteria)</li>
+          <li>Inspect items in-person before transferring funds</li>
+          <li>Verify seller college email identity</li>
+          <li>Zero platform commission on student peer trades</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 UNILOOP. Built for BCA Artificial Intelligence & Machine Learning Project Presentation.</p>
+      <div>Less spending · More reusing · Better campus vibes</div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/global.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

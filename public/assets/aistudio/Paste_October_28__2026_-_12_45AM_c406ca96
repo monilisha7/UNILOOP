@@ -1,0 +1,903 @@
+# UNILOOP — COMPLETE AI WEBSITE GENERATION MASTER PROMPT
+
+## YOUR ROLE
+
+Act as a senior UI/UX designer, creative director, frontend engineer, interaction designer, animation specialist, and startup product designer.
+
+Your task is to DESIGN AND GENERATE a complete, visually stunning, highly interactive, animated, responsive website for my startup-style college project, **UNILOOP**.
+
+I do not want just a design description, a wireframe, a screenshot, or a landing-page mockup.
+
+**I want a working website AND the complete, organized frontend source code that I can copy into Visual Studio Code, run locally, demonstrate during my college presentation, and develop further.**
+
+If your environment supports automatic website generation and a live preview, use that capability to build the actual website. Also provide the full source code separately, file by file.
+
+Do not stop after generating the homepage. Build all the requested frontend pages and interactions.
+
+---
+
+# 1. PROJECT IDENTITY
+
+**Project name:** UNILOOP
+
+**Main tagline:** Your campus. Your people. Your loop.
+
+**Brand personality:** Gen-Z, energetic, clever, friendly, modern, playful, trustworthy, sustainable, technology-driven, and premium.
+
+**Project category:** AI-powered student marketplace and campus reuse platform.
+
+### The problem
+
+Every year, college students buy textbooks, calculators, stationery, electronics, lab equipment, uniforms, and hostel essentials. After a semester or academic year, many of these products become unused, while incoming students spend money buying the same items again.
+
+Students need a convenient way to buy, sell, and exchange useful products within their college community.
+
+### The solution
+
+UNILOOP connects students who want to sell or exchange their unused products with students who need them.
+
+The platform helps students save money, find affordable campus essentials, and keep useful products circulating between batches.
+
+The platform should work for colleges and universities generally. It may be demonstrated using a single campus, but do not make the underlying problem specific to one college.
+
+**Core message:** UNILOOP is not just a marketplace. It keeps useful campus products moving from one student to the next.
+
+### Brand copy
+
+Use these lines naturally throughout the website:
+
+- Your campus. Your people. Your loop.
+- Don't buy new. Loop it.
+- Buy it. Use it. Sell it. Loop it.
+- That calculator collecting dust? 👀
+- Someone on campus probably needs it.
+- Don't let good stuff retire early.
+- Find it. Loop it.
+- Your next campus find is waiting.
+- Less spending. More reusing. Better campus vibes.
+
+---
+
+# 2. ABSOLUTE PRIORITY: UI/UX AND VISUAL DESIGN
+
+The website must look like a polished startup product designed by a professional UI/UX team.
+
+Do not generate a plain HTML website with default browser styling.
+
+Do not create a boring white background with ordinary rectangular cards.
+
+Do not give me a generic e-commerce template with only the brand name changed.
+
+Create a unique visual identity for UNILOOP.
+
+### Visual direction: Premium Hybrid
+
+Combine dark, immersive hero sections with clean light marketplace sections, vibrant gradient effects, glassmorphism, layered layouts, attractive product cards, playful micro-interactions, and smooth transitions.
+
+### Color palette
+
+- Deep Navy: `#0B1633`
+- Electric Blue: `#2563EB`
+- Vibrant Purple: `#7C3AED`
+- Lime Green: `#A3E635`
+- Cyan: `#22D3EE`
+- Coral: `#FB7185`
+- Soft White: `#F8FAFC`
+- Pale Lavender: `#F1F0FF`
+- Near Black: `#111827`
+
+Use gradients such as:
+
+- Electric Blue → Purple → Cyan
+- Purple → Lime
+- Deep Navy with blue, purple, and cyan radial glows
+
+Use the palette consistently across all pages.
+
+### Design requirements
+
+Create:
+
+- Bold, expressive typography
+- Large hero headlines
+- Attractive visual hierarchy
+- Beautifully balanced spacing
+- Layered cards and subtle depth
+- Soft shadows and glowing accents
+- Glassmorphism where appropriate
+- Rounded but sophisticated components
+- Custom-designed buttons
+- Premium form fields
+- Beautiful badges and category chips
+- High-quality product imagery or appropriate illustrations
+- Responsive layouts
+- Consistent navigation and footer
+- Carefully designed loading, success, error, and empty states
+
+Use a modern web-safe font stack or an appropriate web font.
+
+Use CSS variables for colors, spacing, typography, shadows, and border radii.
+
+The website should look excellent in a desktop browser during a college presentation and work properly on mobile screens.
+
+---
+
+# 3. ANIMATIONS AND MOTION DESIGN
+
+**Animations are a core requirement, not an optional extra.**
+
+The website should attract attention through polished, meaningful motion rather than excessive visual noise.
+
+Use CSS animations, transitions, and JavaScript interactions as appropriate.
+
+### Homepage motion
+
+- Animate the hero headline on page load.
+- Reveal headline words sequentially.
+- Give "Your loop." an animated gradient or glow.
+- Add slowly moving background gradients.
+- Create floating product cards with gentle movement and rotation.
+- Add subtle depth and parallax effects where appropriate.
+- Animate the recycling symbol or loop motif.
+- Reveal sections as the user scrolls.
+- Use smooth hover effects on buttons and cards.
+- Add an elegant glass-like navbar.
+
+### Marketplace motion
+
+- Lift product cards slightly on hover.
+- Add subtle image zoom on hover.
+- Animate wishlist hearts when clicked.
+- Add smooth active states to category filters.
+- Animate product results when filtering where practical.
+- Give badges subtle motion.
+- Animate loading skeletons and empty states.
+- Make interactions feel responsive and satisfying.
+
+### Form motion
+
+- Animate image previews when a file is selected.
+- Show polished loading states during submission.
+- Animate price-suggestion cards.
+- Display an attractive success animation after a successful demo submission.
+- Provide clear error feedback.
+
+### General motion
+
+Include suitable combinations of:
+
+- Fade-up reveals
+- Floating elements
+- Gradient movement
+- Glow effects
+- Button press feedback
+- Card tilt or subtle perspective
+- Smooth page transitions where supported
+- Scroll-triggered animations
+- Animated counters only for meaningful, clearly identified data
+- Animated loop or recycling motifs
+
+### Accessibility and performance
+
+- Respect `prefers-reduced-motion`.
+- Avoid animations that block interaction.
+- Avoid unnecessary animation libraries.
+- Keep scrolling smooth.
+- Do not make the page slow or unusable.
+- Ensure keyboard focus remains visible.
+- Keep the animations responsive across devices.
+
+---
+
+# 4. INTERACTIVE GEN-Z PERSONALITY
+
+The site should feel like a modern student community rather than a formal corporate website.
+
+Use friendly microcopy, expressive badges, playful icons, subtle emoji, and engaging interactions.
+
+Examples:
+
+- 🔥 Fresh Drop
+- 💸 Good Deal
+- ♻️ Pre-loved
+- ✨ Smart Find
+- 👀 Worth a Look
+- 🤖 AI Price Check
+- 💚 Keep It Looping
+
+Use these selectively.
+
+Do not use fake scarcity, fake popularity, fabricated testimonials, or invented transaction statistics.
+
+Create attractive hover states, responsive buttons, polished notifications, and satisfying interaction feedback.
+
+Use an energetic tone without sacrificing clarity or credibility.
+
+---
+
+# 5. TECHNOLOGY AND SOURCE-CODE REQUIREMENTS
+
+I am a BCA Artificial Intelligence and Machine Learning student. I am learning frontend development and use Visual Studio Code.
+
+My teammate will handle the backend separately.
+
+### Required frontend stack
+
+Use:
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+
+Prefer this stack because I need to understand, copy, edit, and present the source code in VS Code.
+
+Do not require React, Next.js, TypeScript, a package manager, or a build system unless absolutely necessary. If you choose a framework, explain why and provide complete setup instructions. Prefer a no-build vanilla frontend.
+
+You may use lightweight external libraries or icon libraries only when they genuinely improve the result. Keep dependencies minimal.
+
+### MOST IMPORTANT: GIVE ME THE SOURCE CODE SEPARATELY
+
+Do not give me only a live website or preview.
+
+Do not hide the code inside a screenshot.
+
+Do not give me only a single enormous HTML file.
+
+Create separate files for:
+
+- HTML structure
+- Global CSS
+- Page-specific CSS
+- Shared JavaScript
+- Page-specific JavaScript
+- Animations
+- Local assets, if necessary
+
+Provide the full contents of every required file.
+
+Do not omit code with phrases such as:
+
+- "Continue similarly"
+- "Add your own code here"
+- "Rest of the code omitted"
+- "Use the same CSS as above" without providing it when needed
+
+Every file must be complete enough to copy and paste.
+
+All imports, script paths, stylesheets, links, element IDs, class names, and JavaScript selectors must match.
+
+Do not reference files that you have not supplied.
+
+If your platform can create a downloadable project ZIP, provide one containing the complete frontend project. Also show the source code file by file so I can inspect and explain it.
+
+If a ZIP is not supported, provide the complete folder structure and every file's contents in clearly labeled code blocks.
+
+---
+
+# 6. PROJECT FOLDER STRUCTURE
+
+Use this structure, adapting it only when necessary:
+
+```text
+UNILOOP/
+└── Frontend/
+    ├── index.html
+    ├── marketplace.html
+    ├── product.html
+    ├── create-listing.html
+    ├── profile.html
+    ├── chat.html
+    ├── wanted.html
+    ├── exchange.html
+    │
+    ├── css/
+    │   ├── global.css
+    │   ├── animations.css
+    │   ├── home.css
+    │   ├── marketplace.css
+    │   ├── product.css
+    │   ├── listing.css
+    │   ├── profile.css
+    │   ├── chat.css
+    │   ├── wanted.css
+    │   └── exchange.css
+    │
+    ├── js/
+    │   ├── global.js
+    │   ├── animations.js
+    │   ├── home.js
+    │   ├── marketplace.js
+    │   ├── product.js
+    │   ├── listing.js
+    │   ├── profile.js
+    │   ├── chat.js
+    │   ├── wanted.js
+    │   └── exchange.js
+    │
+    └── assets/
+        ├── images/
+        └── icons/
+```
+
+Do not create unnecessary empty files. If a page needs no separate JavaScript, do not create an unused script merely to fill the structure.
+
+---
+
+# 7. PAGE ONE: HOMEPAGE
+
+File: `Frontend/index.html`
+
+Build a complete, animated homepage.
+
+### Navbar
+
+Include:
+
+- UNILOOP logo
+- Home
+- Marketplace
+- Sell an Item
+- Wanted Board
+- Exchange
+- Profile
+- Login/account action
+- Responsive mobile menu
+
+The navbar should look premium, with a subtle glass effect where appropriate.
+
+### Hero
+
+Main headline:
+
+"Your campus.
+Your people.
+Your loop."
+
+Supporting copy:
+
+"Buy smarter. Sell what you don't need. Keep useful stuff moving from one student to the next."
+
+Buttons:
+
+- Explore Marketplace
+- Sell an Item
+
+Visuals:
+
+- Deep navy and purple background
+- Animated blue/purple/cyan glows
+- Floating cards representing textbooks, calculators, headphones, and electronics
+- Animated gradient headline
+- Recycling or loop motif
+- Attractive decorative details
+
+### Product preview
+
+Display example products such as:
+
+- DBMS textbook
+- Scientific calculator
+- Laptop stand
+- Headphones
+
+Use attractive imagery or illustrations.
+
+Clearly treat products as demonstration data until connected to the backend.
+
+### Categories
+
+Show these main categories:
+
+1. Books
+2. Stationery & Academic
+3. Electronics
+4. Hostel Essentials
+5. Uniform
+6. Other
+
+**IMPORTANT:** Calculators belong under Stationery & Academic. Do not create a separate top-level calculator category.
+
+### Additional homepage sections
+
+- Why UNILOOP?
+- How it works
+- AI Price Check preview
+- Buy → Use → Sell → Loop visual flow
+- Sustainability and reuse message
+- Strong call to action
+- Footer
+
+Do not invent numerical environmental impact statistics.
+
+---
+
+# 8. PAGE TWO: MARKETPLACE
+
+File: `Frontend/marketplace.html`
+
+Create an exceptionally attractive product-discovery experience.
+
+### Navigation search
+
+Include a prominent product-search input in the navbar on desktop.
+
+On mobile, make it accessible in a compact navigation row or collapsible search panel.
+
+### Hero search
+
+Include a second search input in the marketplace hero.
+
+The two search inputs must stay synchronized and filter the same results.
+
+### Search behavior
+
+Searching must match relevant product information, including:
+
+- Product title
+- Category
+- Condition
+- Search keywords
+
+Example:
+
+Searching for "calculator" should show calculator listings even though their main category is Stationery & Academic.
+
+### Main category filters
+
+- All
+- Books
+- Stationery & Academic
+- Electronics
+- Hostel Essentials
+- Uniform
+- Other
+
+### Sorting
+
+- Latest
+- Price: Low to High
+- Price: High to Low
+
+### Product cards
+
+Each card should contain:
+
+- Product image
+- Product name
+- Main category
+- Condition
+- Selling price
+- Availability status
+- Optional badge based on actual data
+- Wishlist heart
+- View Details button
+
+### Functional requirements
+
+- Search and category filtering must work together.
+- Sorting must work correctly after filtering.
+- The visible product count must update.
+- Clearing search must restore the expected results.
+- Empty search results must show a designed empty state.
+- Wishlist hearts must visibly toggle.
+- Product cards must navigate to the correct product details.
+- Layout must work on desktop, tablet, and mobile.
+- No horizontal overflow.
+
+Use a centralized mock-data array for the initial demonstration so products can be added or edited easily.
+
+Do not create separate, inconsistent hard-coded product lists for different interactions.
+
+---
+
+# 9. PAGE THREE: PRODUCT DETAILS
+
+File: `Frontend/product.html`
+
+Create a polished product details interface with:
+
+- Product image
+- Product title
+- Category
+- Condition
+- Price
+- Description
+- Seller information
+- Campus pickup information, if available
+- Availability status
+- Wishlist button
+- Contact Seller / Start Chat action
+- Related products
+- Return to Marketplace link
+
+Use a product identifier in the URL or another clear method so different product cards can display their corresponding details.
+
+If no product identifier is supplied, show a designed demo state.
+
+Do not fabricate real seller details or reviews.
+
+---
+
+# 10. PAGE FOUR: CREATE LISTING
+
+File: `Frontend/create-listing.html`
+
+Create a premium listing form with:
+
+- Product title
+- Description
+- Category
+- Condition
+- Selling price
+- Original price, if known
+- Product age, if known
+- Photo upload
+- Image preview
+- AI Price Check panel
+- Submit Listing button
+- Success and error notifications
+
+Categories:
+
+- Books
+- Stationery & Academic
+- Electronics
+- Hostel Essentials
+- Uniform
+- Other
+
+Calculators must be classified under Stationery & Academic.
+
+### AI Price Check
+
+Show an interactive price-estimation panel.
+
+For the initial demo, a transparent rule-based price estimate is acceptable.
+
+For example, a calculator may receive a different demonstration range from ordinary stationery.
+
+Clearly state that the displayed estimate is a demo until a real prediction API is connected.
+
+Do not pretend that a real AI model has been trained or integrated.
+
+### Photo handling
+
+Allow image selection and show a local preview.
+
+Do not claim that the image is permanently stored unless actual storage is configured.
+
+### Listing submission
+
+For the standalone frontend demonstration, allow a clearly labeled demo listing submission that displays a success message and adds the listing to the demo marketplace where technically practical.
+
+Do not present a local-only demo submission as a real server-side transaction.
+
+Validate required fields and provide understandable errors.
+
+---
+
+# 11. PAGE FIVE: STUDENT PROFILE
+
+File: `Frontend/profile.html`
+
+Create a stylish student profile page with:
+
+- Profile image or initials
+- Student name
+- College/campus
+- College email
+- Course/branch
+- Academic year
+- Edit Profile action
+- My Listings
+- My Wishlist
+- Items Sold
+- Items Purchased
+- Account settings
+- Logout action
+
+Use realistic demonstration data without pretending it belongs to a verified real student.
+
+Make the page feel personalized and modern.
+
+Do not publicly expose private contact information by default.
+
+---
+
+# 12. PAGE SIX: LOOPCHAT
+
+File: `Frontend/chat.html`
+
+Create an attractive buyer-seller chat interface.
+
+Include:
+
+- Conversation list
+- Selected conversation
+- Buyer/seller identity
+- Related product card
+- Message bubbles
+- Timestamps
+- Message input
+- Send button
+- Empty state
+- Responsive mobile layout
+
+Provide demo conversations and working local demonstration interactions.
+
+Quick replies:
+
+- "Hi, is this still available?"
+- "Can you negotiate?"
+- "Where can we meet?"
+- "When can I collect it?"
+
+Clearly indicate that demo messages are local frontend interactions, not real-time messaging with another student.
+
+---
+
+# 13. PAGE SEVEN: WANTED BOARD
+
+File: `Frontend/wanted.html`
+
+Create a dedicated page where students can post what they need.
+
+Each wanted post may include:
+
+- Product title
+- Category
+- Description
+- Budget
+- Preferred condition
+- Required-by date, if relevant
+- Contact or chat action
+
+Examples:
+
+- Looking for a DBMS textbook
+- Need a scientific calculator
+- Looking for a hostel study lamp
+
+Include search, filters, a create-request interface, attractive cards, and useful empty states.
+
+Use mock data for the presentation.
+
+---
+
+# 14. PAGE EIGHT: LOOP EXCHANGE
+
+File: `Frontend/exchange.html`
+
+Support product-for-product exchange in addition to selling for money.
+
+Include:
+
+- Exchange listing cards
+- Product being offered
+- Product wanted in return
+- Exchange request button
+- Exchange request summary
+- Request status
+- Clear instructions
+- Empty state
+
+Example:
+
+One student offers a scientific calculator and wants a drawing kit in return.
+
+Another student can propose an exchange instead of a cash purchase.
+
+For the demo, create a local interactive exchange request flow and clearly identify it as a demonstration.
+
+---
+
+# 15. ADDITIONAL FEATURES AND USP
+
+Design the interface so UNILOOP can eventually support:
+
+### LoopChat
+Buyer-seller messaging.
+
+### Loop Exchange
+Product-for-product swaps.
+
+### Wanted Board
+Students post what they need.
+
+### AI Match Me
+Natural-language product discovery and recommendations.
+
+### Smart Price Check
+Suggested resale prices based on product details and comparable data.
+
+### AI Image-to-Listing
+Upload a photo and receive suggested product details.
+
+### Campus Pickup
+Suggested safe meeting points within a campus.
+
+### Listing Status
+Available → Reserved → Sold → Looped.
+
+### Seller Reputation
+Genuine ratings and transaction-based feedback.
+
+### Wishlist
+Save products for later.
+
+### Campus Verification
+Verification through a legitimate college email or supported verification process.
+
+### Loop Impact
+Transparent reuse and savings statistics based on actual or clearly labeled demo data.
+
+You do not need to pretend every advanced feature is already powered by AI.
+
+Build attractive frontend demonstrations for the features that can reasonably be simulated locally.
+
+Clearly identify any mock data or simulated AI responses.
+
+---
+
+# 16. BUSINESS MODEL AND COMMISSION
+
+The design should accommodate these possible revenue streams:
+
+- Commission on supported online transactions
+- Transparent platform fees where justified
+- Promoted listings
+- College subscriptions
+- Appropriate local business advertising
+- Optional premium features
+
+Offline transactions must be handled honestly.
+
+If two students pay each other directly in cash or through an external UPI app, UNILOOP cannot automatically verify or collect a transaction commission.
+
+Do not design a hidden fee.
+
+If a fee applies, show the fee clearly before the relevant action.
+
+Payment gateways, payment verification, refunds, fraud controls, and actual commission collection will be implemented by my backend teammate.
+
+The frontend may include polished payment and fee-summary screens as UI demonstrations, but must not claim that payments are real or verified.
+
+---
+
+# 17. IMPORTANT FRONTEND/BACKEND SEPARATION
+
+I am responsible for frontend development.
+
+My friend is responsible for the backend.
+
+Therefore:
+
+- Generate the complete frontend.
+- Use mock data for the initial demonstration.
+- Keep the mock data in a centralized JavaScript module or clearly defined data array.
+- Keep UI rendering separate from data access where practical.
+- Prepare the code for later API integration.
+- Document where real backend APIs should be connected.
+- Do not require API keys to run the initial frontend demo.
+- Do not put secrets in client-side JavaScript.
+- Do not invent a working database or authentication system.
+- Do not implement fake real payment processing.
+- Do not claim local demo data is permanently stored.
+
+The initial website should run locally in VS Code using Live Server, with no complicated installation.
+
+If an optional feature needs a backend, provide a clear placeholder and explanation instead of breaking the rest of the website.
+
+---
+
+# 18. FUNCTIONALITY IS AS IMPORTANT AS DESIGN
+
+Do not build a beautiful but nonfunctional prototype.
+
+Every visible control should do something meaningful or be clearly labeled as a demo.
+
+Check the following:
+
+- All navigation links work.
+- Mobile navigation opens and closes.
+- Navbar and hero search stay synchronized.
+- Search results update correctly.
+- Filters work with search.
+- Sorting works with filters.
+- Product counts update.
+- Wishlist buttons toggle.
+- Product details open the correct product.
+- Listing form validates inputs.
+- Image preview works.
+- Demo listing submission gives clear feedback.
+- Demo listings appear in the marketplace where supported.
+- Chat demo can send messages locally.
+- Wanted Board filters work.
+- Exchange demo interactions work.
+- Buttons do not point to nonexistent files.
+- There are no missing stylesheet or JavaScript paths.
+- There are no relevant browser-console errors.
+
+Use semantic HTML, accessible labels, keyboard-friendly interactions, and visible focus states.
+
+---
+
+# 19. FINAL SOURCE-CODE DELIVERABLES
+
+I need all of the following:
+
+**Deliverable 1: Complete website preview**
+
+Generate the actual website in your environment if your platform supports it.
+
+**Deliverable 2: Complete frontend source code**
+
+Provide every HTML, CSS, and JavaScript file separately with the exact filename and folder path.
+
+**Deliverable 3: Downloadable project**
+
+If supported, package the complete frontend project as a ZIP file.
+
+The ZIP should contain the actual source files, not just screenshots or generated previews.
+
+**Deliverable 4: VS Code instructions**
+
+Explain how to:
+
+1. Create the project folder.
+2. Create the subfolders and files.
+3. Paste each file's code.
+4. Open the folder in Visual Studio Code.
+5. Install or enable Live Server if needed.
+6. Run `index.html` using Live Server.
+7. Navigate between all pages.
+8. Test the interactive features.
+9. Present the project during a college presentation.
+
+**Deliverable 5: Backend integration guide**
+
+Briefly document the mock-data functions or service layer that my friend can later replace with real APIs.
+
+**Deliverable 6: Testing checklist**
+
+Provide a checklist for verifying the website before the presentation.
+
+**Deliverable 7: Presentation explanation**
+
+Provide a concise explanation of the website architecture, UI/UX decisions, animation choices, and demo limitations so I can explain the project confidently to faculty.
+
+---
+
+# 20. FINAL QUALITY CHECK
+
+Before delivering the project:
+
+- Check that every requested page exists.
+- Check that all relative file paths are correct.
+- Check that every referenced CSS and JavaScript file is included.
+- Check that the pages share a consistent design system.
+- Check that the animations are implemented, not merely described.
+- Check that the navbar search works.
+- Check that calculators belong to Stationery & Academic.
+- Check that product navigation works.
+- Check that the main demo interactions work.
+- Check mobile responsiveness.
+- Check for horizontal overflow.
+- Check that mock data is identified honestly.
+- Check that the project can run without a real backend.
+- Check that the source code is complete and separated by file.
+- Do not claim to have tested anything that you have not tested.
+
+If a feature cannot be fully implemented in a standalone frontend, explain the limitation and implement the best honest demo version.
+
+---
+
+# START NOW
+
+First, generate the complete UNILOOP frontend with the strongest possible UI/UX design, attractive animated visuals, Gen-Z personality, and functional local demonstrations.
+
+Do not return only a plan or a list of suggestions.
+
+Build the website, provide the live preview if supported, and deliver the complete source code file by file so I can copy it into Visual Studio Code.
+
+My priority is a beautiful, memorable, interactive, professional-looking UNILOOP website that I can demonstrate for my BCA project presentation and connect to a real backend later.

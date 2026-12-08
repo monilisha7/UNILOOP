@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile — UNILOOP</title>
+  <meta name="description" content="View your active campus listings, wishlist, completed loops, and student reputation on UNILOOP.">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Top Announcement Notice -->
+  <div class="demo-banner">
+    <span>💡 <strong>UNILOOP Prototype:</strong> AI-powered student circular reuse platform for college campuses.</span>
+    <a href="marketplace.html">Explore Marketplace →</a>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="loop-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+            <path d="M21 3v5h-5"/>
+            <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+            <path d="M3 21v-5h5"/>
+          </svg>
+        </div>
+        <span class="brand-name">UNI<span>LOOP</span></span>
+      </a>
+
+      <!-- Desktop Nav Search -->
+      <div class="nav-search-bar">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="navSearchInput" placeholder="Search textbooks, calculators, dorm gear..." autocomplete="off">
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="marketplace.html" class="nav-link">Marketplace</a>
+        <a href="create-listing.html" class="nav-link">Sell an Item</a>
+        <a href="wanted.html" class="nav-link">Wanted Board</a>
+        <a href="exchange.html" class="nav-link">Exchange</a>
+        <a href="chat.html" class="nav-link">LoopChat</a>
+      </nav>
+
+      <!-- Nav Actions (managed by auth.js) -->
+      <div class="nav-actions">
+        <a href="login.html" class="nav-login-btn">Log In</a>
+        <a href="signup.html" class="nav-signup-btn">Sign Up</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="marketplace.html" class="mobile-link">Marketplace</a>
+      <a href="create-listing.html" class="mobile-link">Sell an Item</a>
+      <a href="wanted.html" class="mobile-link">Wanted Board</a>
+      <a href="exchange.html" class="mobile-link">Exchange</a>
+      <a href="chat.html" class="mobile-link">LoopChat</a>
+      <a href="profile.html" class="mobile-link active">Profile</a>
+    </div>
+  </header>
+
+  <!-- Profile Banner & Identity Header -->
+  <section class="profile-hero">
+      <!-- Unauthenticated Student ID Setup View (When user visits profile without login) -->
+      <div id="profileGuestSetupView" style="display: none; background: #0F1E42; border: 1px solid rgba(34,211,238,0.3); border-radius: var(--radius-xl); padding: 32px; margin-bottom: 24px; box-shadow: 0 16px 40px rgba(0,0,0,0.5);">
+        <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 12px;">
+          <span style="font-size: 28px;">🎓</span>
+          <div>
+            <h2 style="font-size: 22px; font-weight: 800; color: #FFF; margin: 0;">Add Your Own Student ID & Login Credentials</h2>
+            <p style="font-size: 13px; color: #94A3B8; margin: 2px 0 0;">
+              Enter your real university registration number and campus credentials to personalize your profile.
+            </p>
+          </div>
+        </div>
+
+        <div style="background: rgba(34,211,238,0.06); border: 1px solid rgba(34,211,238,0.2); border-radius: 8px; padding: 10px 14px; margin-bottom: 20px; font-size: 12px; color: #22D3EE;">
+          ℹ️ <strong>Frontend Mode:</strong> Your credentials will be saved in your browser session and prepared for backend database storage.
+        </div>
+
+        <form id="guestSetupForm" style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label for="setupName" class="form-label" style="font-size: 12px; color: #E2E8F0; font-weight: 700; margin-bottom: 6px; display: block;">Full Name *</label>
+              <input type="text" id="setupName" class="auth-input" placeholder="e.g. Rahul Sharma" required style="width: 100%; padding: 10px 12px; background: #070D20; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #FFF; font-size: 13px;">
+            </div>
+
+            <div class="form-group">
+              <label for="setupEmail" class="form-label" style="font-size: 12px; color: #E2E8F0; font-weight: 700; margin-bottom: 6px; display: block;">College Email Address *</label>
+              <input type="email" id="setupEmail" class="auth-input" placeholder="e.g. rahul.cse24@campus.edu" required style="width: 100%; padding: 10px 12px; background: #070D20; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #FFF; font-size: 13px;">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label for="setupRegNumber" class="form-label" style="font-size: 12px; color: #E2E8F0; font-weight: 700; margin-bottom: 6px; display: block;">Student Registration ID / University ID *</label>
+              <input type="text" id="setupRegNumber" class="auth-input" placeholder="e.g. REG-2024-CSE-0842" required style="width: 100%; padding: 10px 12px; background: #070D20; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #FFF; font-size: 13px;">
+            </div>
+
+            <div class="form-group">
+              <label for="setupCollege" class="form-label" style="font-size: 12px; color: #E2E8F0; font-weight: 700; margin-bottom: 6px; display: block;">College / University Name *</label>
+              <input type="text" id="setupCollege" class="auth-input" placeholder="e.g. Delhi Technological University" required style="width: 100%; padding: 10px 12px; background: #070D20; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #FFF; font-size: 13px;">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label for="setupBranch" class="form-label" style="font-size: 12px; color: #E2E8F0; font-weight: 700; margin-bottom: 6px; display: block;">Course / Branch *</label>
+              <input type="text" id="setupBranch" class="auth-input" placeholder="e.g. B.Tech Computer Science" required style="width: 100%; padding: 10px 12px; background: #070D20; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #FFF; font-size: 13px;">
+            </div>
+
+            <div class="form-group">
+              <label for="setupYear" class="form-label" style="font-size: 12px; color: #E2E8F0; font-weight: 700; margin-bottom: 6px; display: block;">Academic Year *</label>
+              <select id="setupYear" class="auth-input" required style="width: 100%; padding: 10px 12px; background: #070D20; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #FFF; font-size: 13px;">
+                <option value="1st Year">1st Year (Freshman)</option>
+                <option value="2nd Year" selected>2nd Year (Sophomore)</option>
+                <option value="3rd Year">3rd Year (Junior)</option>
+                <option value="4th Year">4th Year (Senior)</option>
+                <option value="Postgraduate">Postgraduate / Masters</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="setupPhone" class="form-label" style="font-size: 12px; color: #E2E8F0; font-weight: 700; margin-bottom: 6px; display: block;">Contact Phone</label>
+              <input type="text" id="setupPhone" class="auth-input" placeholder="+91 98765 00000" style="width: 100%; padding: 10px 12px; background: #070D20; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #FFF; font-size: 13px;">
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 12px; align-items: center; justify-content: flex-end; margin-top: 8px; flex-wrap: wrap;">
+            <button type="button" id="setupQuickDemoBtn" class="btn btn-secondary" style="font-size: 12px; padding: 8px 14px;">
+              ⚡ Quick Fill Sample BCA Student
+            </button>
+            <a href="login.html" class="btn btn-secondary" style="font-size: 12px; padding: 8px 14px;">
+              Already Have Account? Log In
+            </a>
+            <button type="submit" class="btn btn-primary" style="font-size: 13px; padding: 10px 24px;">
+              Save & Open My Profile →
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Authenticated Profile View -->
+      <div id="profileAuthenticatedView">
+        <div class="profile-card-header">
+          
+          <!-- Avatar with Verification Ring -->
+          <div class="profile-avatar-wrap">
+            <img id="profileAvatarImg" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=300&q=80" alt="Student Profile" class="profile-avatar-large">
+            <span class="verified-badge-icon" id="profileVerifiedIcon" title="Verified Campus Student">✔</span>
+          </div>
+
+          <!-- Student Meta -->
+          <div class="profile-main-meta">
+            <div class="name-status-row">
+              <h1 id="profileName">Campus Student</h1>
+              <span class="campus-badge" id="profileCampusBadge">Campus University</span>
+              <span id="profileVerificationPill" class="verified-pill" style="font-size: 11px; padding: 3px 10px; border-radius: 6px; font-weight: 700;">
+                ✔ Verified Campus Student
+              </span>
+            </div>
+            
+            <p class="student-program" id="profileProgram">Undergraduate Student</p>
+            
+            <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 4px;">
+              <p class="student-email" id="profileEmail" style="margin-bottom: 0;">student@campus.edu</p>
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #93C5FD; background: rgba(37,99,235,0.12); padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(37,99,235,0.25);">
+                <span>ID:</span>
+                <strong id="profileRegIdDisplay">REG-***0000</strong>
+                <button id="toggleRegIdBtn" style="background: none; border: none; color: var(--color-cyan); cursor: pointer; padding: 0 2px; font-size: 11px;" title="Reveal / Mask Registration ID">👁️</button>
+              </div>
+            </div>
+
+            <p class="student-bio" id="profileBio" style="margin-top: 8px;">
+              Active UNILOOP campus reuser.
+            </p>
+          </div>
+
+          <!-- Profile Action Buttons -->
+          <div class="profile-actions-col">
+            <button class="btn btn-secondary" id="editProfileBtn">
+              ✏️ Edit Student ID & Profile
+            </button>
+            <a href="create-listing.html" class="btn btn-primary">
+              + New Listing
+            </a>
+            <button class="btn btn-secondary" id="switchAccountBtn" style="color: var(--color-cyan); border-color: rgba(34,211,238,0.3);">
+              ➕ Switch / Add ID
+            </button>
+            <button class="btn btn-secondary" id="logoutProfileBtn" style="color: var(--color-coral); border-color: rgba(251,113,133,0.3);">
+              Log Out
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campus Reputation & Stats Row -->
+      <div class="profile-stats-grid">
+        <div class="p-stat-card">
+          <span class="p-stat-value" id="statActive">2</span>
+          <span class="p-stat-label">Active Listings</span>
+        </div>
+        <div class="p-stat-card">
+          <span class="p-stat-value" id="statLooped">5</span>
+          <span class="p-stat-label">Items Looped Forward</span>
+        </div>
+        <div class="p-stat-card">
+          <span class="p-stat-value" id="statSaved">₹4,850</span>
+          <span class="p-stat-label">Estimated Student Savings</span>
+        </div>
+        <div class="p-stat-card highlight">
+          <span class="p-stat-value" id="statScore">98%</span>
+          <span class="p-stat-label">Campus Trust Score</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile Tabs & Content -->
+  <main class="profile-content">
+    <div class="section-container">
+      
+      <!-- Tab Navigation -->
+      <div class="profile-tabs" id="profileTabs">
+        <button class="tab-btn active" data-tab="listings">My Active Listings</button>
+        <button class="tab-btn" data-tab="wishlist">My Wishlist</button>
+        <button class="tab-btn" data-tab="sold">Items Sold & Looped (5)</button>
+        <button class="tab-btn" data-tab="settings">Student ID & Account Security</button>
+      </div>
+
+      <!-- Tab 1: My Listings -->
+      <div class="tab-pane active" id="pane-listings">
+        <div class="tab-pane-header">
+          <h2>Items You Are Circulating</h2>
+          <span class="tab-desc">Available for peer pickup on campus.</span>
+        </div>
+        <div class="profile-listings-grid" id="myListingsContainer">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Tab 2: Wishlist -->
+      <div class="tab-pane" id="pane-wishlist" style="display: none;">
+        <div class="tab-pane-header">
+          <h2>Saved Campus Finds</h2>
+          <span class="tab-desc">Items you've bookmarked to check later.</span>
+        </div>
+        <div class="profile-listings-grid" id="myWishlistContainer">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Tab 3: Items Sold & Looped -->
+      <div class="tab-pane" id="pane-sold" style="display: none;">
+        <div class="tab-pane-header">
+          <h2>Your Campus Loop History</h2>
+          <span class="tab-desc">Passed forward to other students in previous semesters.</span>
+        </div>
+        <div class="history-list">
+          <div class="history-item">
+            <span class="h-badge">Looped</span>
+            <div>
+              <strong>Computer Networks (Tanenbaum 5th Ed)</strong>
+              <p>Looped to Priya N. (IT 3rd Year) · ₹380</p>
+            </div>
+            <span class="h-date">Aug 2026</span>
+          </div>
+          <div class="history-item">
+            <span class="h-badge">Looped</span>
+            <div>
+              <strong>Casio FX-82MS Scientific Calculator</strong>
+              <p>Looped to Rohan S. (BCA 1st Year) · ₹450</p>
+            </div>
+            <span class="h-date">Jul 2026</span>
+          </div>
+          <div class="history-item">
+            <span class="h-badge">Looped</span>
+            <div>
+              <strong>Hostel Study Table Bookstand</strong>
+              <p>Looped to Amit K. (Mechanical 2nd Year) · ₹250</p>
+            </div>
+            <span class="h-date">Jun 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Student ID & Account Security -->
+      <div class="tab-pane" id="pane-settings" style="display: none;">
+        <div class="settings-card" style="background: rgba(15,30,66,0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 24px;">
+          <h3 style="font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 16px;">
+            🎓 Campus Credential & Safety Overview
+          </h3>
+          
+          <div class="setting-row" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">
+            <div>
+              <strong>College Domain Email:</strong>
+              <p id="settingsEmailText" style="color: var(--color-text-muted); font-size: 13px;">vaibhav.bca24@campus.edu</p>
+            </div>
+            <span class="verified-pill" id="settingsEmailBadge">✔ Verified (Edu SSO)</span>
+          </div>
+
+          <div class="setting-row" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">
+            <div>
+              <strong>Student University Registration ID:</strong>
+              <p id="settingsRegIdText" style="color: var(--color-text-muted); font-size: 13px;">REG-***0458 (Masked for privacy)</p>
+            </div>
+            <span style="font-size: 12px; color: var(--color-lime); font-weight: 700;">Verified Enrollment</span>
+          </div>
+
+          <div class="setting-row" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">
+            <div>
+              <strong>Student Contact Number:</strong>
+              <p id="settingsPhoneText" style="color: var(--color-text-muted); font-size: 13px;">+91 98765 43210</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="editPhoneBtn">Update Phone</button>
+          </div>
+
+          <div class="setting-row" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">
+            <div>
+              <strong>Designated Safe Pickup Spot:</strong>
+              <p style="color: var(--color-text-muted); font-size: 13px;">Central Library Foyer (Ground Floor)</p>
+            </div>
+            <span style="font-size: 12px; color: var(--color-cyan); font-weight: 600;">Campus Security Zone</span>
+          </div>
+
+          <div class="setting-row" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0;">
+            <div>
+              <strong style="color: var(--color-coral);">Account Session:</strong>
+              <p style="color: var(--color-text-muted); font-size: 13px;">Sign out of this student workstation or mobile device.</p>
+            </div>
+            <button class="nav-logout-btn" id="logoutInSettingsBtn" style="padding: 8px 16px; font-size: 13px;">
+              Log Out of UNILOOP
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="editProfileModal" style="display: none; position: fixed; inset: 0; background: rgba(7,13,32,0.85); backdrop-filter: blur(8px); z-index: 1000; align-items: center; justify-content: center; padding: 20px;">
+    <div class="modal-card" style="background: #0F1E42; border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-xl); padding: 30px; max-width: 500px; width: 100%; box-shadow: 0 25px 50px rgba(0,0,0,0.6);">
+      <h2 style="font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 16px;">Edit Student Profile</h2>
+      <form id="editProfileForm" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label for="editName" class="form-label">Full Name</label>
+          <input type="text" id="editName" class="auth-input" required>
+        </div>
+        <div class="form-group">
+          <label for="editRegId" class="form-label">Student Registration ID / University ID</label>
+          <input type="text" id="editRegId" class="auth-input" required placeholder="e.g. REG-2024-BCA-0458">
+        </div>
+        <div class="form-group">
+          <label for="editCollege" class="form-label">College or University Name</label>
+          <input type="text" id="editCollege" class="auth-input" required placeholder="e.g. Apex Institute of Technology">
+        </div>
+        <div class="form-group">
+          <label for="editBranch" class="form-label">Program / Branch</label>
+          <input type="text" id="editBranch" class="auth-input" required>
+        </div>
+        <div class="form-group">
+          <label for="editYear" class="form-label">Academic Year</label>
+          <input type="text" id="editYear" class="auth-input" required>
+        </div>
+        <div class="form-group">
+          <label for="editPhone" class="form-label">Contact Number (Optional)</label>
+          <input type="text" id="editPhone" class="auth-input" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label for="editBio" class="form-label">Bio / Campus Reuse Note</label>
+          <textarea id="editBio" class="auth-input" rows="3" style="resize: vertical;"></textarea>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px;">
+          <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="section-container">
+      <div class="footer-bottom">
+        <p>© 2025 UNILOOP. Campus Circular Reuse Platform. Student Identity Verified.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/global.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
